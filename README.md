@@ -14,6 +14,8 @@ When a user asks you to help them install something from this repo:
 
 After installing, the user may need to restart their Claude Code session.
 
+Skills install with the [`skills`](https://github.com/vercel-labs/skills) CLI (`npx skills add <url> -g`). To skip its prompts, add `-a claude-code -y`. To update later: `npx skills update -g`.
+
 ---
 
 ## Catalog
@@ -26,7 +28,7 @@ After installing, the user may need to restart their Claude Code session.
 **Install:**
 ```bash
 # Vercel Skills (recommended)
-npx @vercel-labs/skills install https://github.com/rexanity/skillz/tree/main/claude-best-practices
+npx skills add https://github.com/rexanity/skillz/tree/main/claude-best-practices -g
 
 # Manual
 cp -r /tmp/skillz/claude-best-practices ~/.claude/skills/
@@ -41,7 +43,7 @@ cp -r /tmp/skillz/claude-best-practices ~/.claude/skills/
 
 **Install:**
 ```bash
-npx @vercel-labs/skills install https://github.com/rexanity/skillz/tree/main/repo-setup
+npx skills add https://github.com/rexanity/skillz/tree/main/repo-setup -g
 
 # or manual
 cp -r /tmp/skillz/repo-setup ~/.claude/skills/
@@ -116,7 +118,7 @@ plugins/repo-setup/
 
 **Install:**
 ```bash
-npx @vercel-labs/skills install https://github.com/rexanity/skillz/tree/main/prompt-writer
+npx skills add https://github.com/rexanity/skillz/tree/main/prompt-writer -g
 ```
 
 ---
@@ -128,7 +130,7 @@ npx @vercel-labs/skills install https://github.com/rexanity/skillz/tree/main/pro
 
 **Install:**
 ```bash
-npx @vercel-labs/skills install https://github.com/rexanity/skillz/tree/main/writing-skills
+npx skills add https://github.com/rexanity/skillz/tree/main/writing-skills -g
 ```
 
 ---
@@ -137,10 +139,10 @@ npx @vercel-labs/skills install https://github.com/rexanity/skillz/tree/main/wri
 
 ```bash
 # Skills (agent-agnostic, always works)
-npx @vercel-labs/skills install https://github.com/rexanity/skillz/tree/main/claude-best-practices
-npx @vercel-labs/skills install https://github.com/rexanity/skillz/tree/main/repo-setup
-npx @vercel-labs/skills install https://github.com/rexanity/skillz/tree/main/prompt-writer
-npx @vercel-labs/skills install https://github.com/rexanity/skillz/tree/main/writing-skills
+npx skills add https://github.com/rexanity/skillz/tree/main/claude-best-practices -g
+npx skills add https://github.com/rexanity/skillz/tree/main/repo-setup -g
+npx skills add https://github.com/rexanity/skillz/tree/main/prompt-writer -g
+npx skills add https://github.com/rexanity/skillz/tree/main/writing-skills -g
 
 # Plugin (Claude Code only — requires rexanity marketplace registered, see plugin section above)
 /plugin install repo-setup@rexanity
