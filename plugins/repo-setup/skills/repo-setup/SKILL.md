@@ -1,6 +1,6 @@
 ---
 name: repo-setup
-description: Sets up a new repo with Rex's standard best practices — RTK token optimization, code-review-graph MCP, AGENTS.md + CLAUDE.md (TDD + Definition of Done), per-repo auto-mode trust, and phone push notifications.
+description: Sets up a new repo with Rex's standard best practices — code-review-graph MCP, AGENTS.md + CLAUDE.md (TDD + Definition of Done), per-repo auto-mode trust, and phone push notifications.
 license: MIT
 authors:
   - rexchung
@@ -36,7 +36,6 @@ Run this when starting a new project or onboarding an existing repo:
 **First, run this check to see what's already installed:**
 
 ```bash
-echo "=== RTK ===" && (rtk gain > /dev/null 2>&1 && echo "✓ installed" || echo "✗ not installed")
 echo "=== code-review-graph ===" && (code-review-graph status > /dev/null 2>&1 && echo "✓ installed + graph built" || (which code-review-graph > /dev/null 2>&1 && echo "✓ installed (no graph yet)" || echo "✗ not installed"))
 echo "=== AGENTS.md ===" && ([ -f AGENTS.md ] && echo "✓ exists" || echo "✗ missing")
 echo "=== CLAUDE.md ===" && ([ -f CLAUDE.md ] && echo "✓ exists" || echo "✗ missing")
@@ -47,21 +46,7 @@ echo "=== phone push ===" && (jq -e '.inputNeededNotifEnabled and .remoteControl
 
 Skip any step where the output shows ✓. Work through these in order.
 
-### Step 1 — RTK (Rust Token Killer)
-
-Source: https://github.com/rtk-ai/rtk
-
-RTK is a CLI proxy that reduces token usage 60-90% on common dev operations by filtering noisy output.
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/master/install.sh | sh
-rtk gain          # verify it's the right rtk (should show token savings stats)
-rtk init -g       # global project initialization
-```
-
-⚠️ Name collision: if `rtk gain` fails, you may have the wrong `rtk` (Rust Type Kit). Reinstall from the URL above.
-
-### Step 2 — code-review-graph MCP
+### Step 1 — code-review-graph MCP
 
 Source: https://github.com/tirth8205/code-review-graph
 
@@ -81,12 +66,12 @@ code-review-graph status    # show graph stats
 code-review-graph watch     # auto-update on file changes
 ```
 
-### Step 3 — AGENTS.md + CLAUDE.md
+### Step 2 — AGENTS.md + CLAUDE.md
 
-Shared rules live in `AGENTS.md`, which every agent reads (Claude Code, Codex, Cursor, ...). `CLAUDE.md` imports it with `@AGENTS.md` and holds only the Claude Code parts (RTK, code-review-graph).
+Shared rules live in `AGENTS.md`, which every agent reads (Claude Code, Codex, Cursor, ...). `CLAUDE.md` imports it with `@AGENTS.md` and holds only the Claude Code parts (code-review-graph).
 
 - `AGENTS.md`: create from `references/agents-md-template.md` (TDD + DoD, verification commands, documentation rules, database safety).
-- `CLAUDE.md`: create from `references/claude-md-template.md` (the `@AGENTS.md` import, the RTK section, the code-review-graph guide).
+- `CLAUDE.md`: create from `references/claude-md-template.md` (the `@AGENTS.md` import, the code-review-graph guide).
 
 If either file exists, append the missing sections and leave the rest alone. Don't move or restructure a repo's existing rules.
 
@@ -96,7 +81,7 @@ Customize the verification commands in `AGENTS.md` for the repo's tech stack:
 - Rust: `cargo test`, `cargo clippy`
 - Mixed: include both
 
-### Step 4 — Auto-mode trust (per repo)
+### Step 3 — Auto-mode trust (per repo)
 
 Auto mode treats a repo it doesn't know as outside the trust boundary. Tell it this repo is trusted in `.claude/settings.local.json` (personal, gitignored). Don't put `autoMode` in `.claude/settings.json`: that file is checked in, and Claude Code doesn't read `autoMode` from it.
 
@@ -122,7 +107,7 @@ Auto mode treats a repo it doesn't know as outside the trust boundary. Tell it t
 
 Never add the merge rule without a yes. It lets auto mode merge with no human in the loop. It does not cover `--admin` or force-pushes.
 
-### Step 5 — Phone push notifications (global, once per machine)
+### Step 4 — Phone push notifications (global, once per machine)
 
 Skip if the check shows ✓. Two kinds of push, with different reliability:
 - **Harness push** (`inputNeededNotifEnabled`): fires when a permission prompt or a question dialog is waiting. Reliable.
@@ -138,7 +123,7 @@ Phone push only goes out while Remote Control is connected. The push tool skips 
 3. If `~/.claude/CLAUDE.md` has no "waiting on" section, append `references/notify-rule.md` to it.
 4. Tell the user: install the Claude mobile app signed in to the same account, allow notifications on the phone, restart Claude Code.
 
-### Step 6 — Verify setup
+### Step 5 — Verify setup
 
 ```bash
 code-review-graph status    # confirms graph is built

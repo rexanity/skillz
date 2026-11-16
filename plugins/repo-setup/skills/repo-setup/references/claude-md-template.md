@@ -6,51 +6,6 @@ Everything above is shared with other agents. Below is Claude Code only.
 
 ---
 
-<!-- rtk-instructions v2 -->
-## RTK (Rust Token Killer) - Token-Optimized Commands
-
-### Golden Rule
-
-**Always prefix commands with `rtk`**. If RTK has a dedicated filter, it uses it. If not, it passes through unchanged.
-
-**Important**: Even in command chains with `&&`, use `rtk`:
-```bash
-# ❌ Wrong
-git add . && git commit -m "msg" && git push
-
-# ✅ Correct
-rtk git add . && rtk git commit -m "msg" && rtk git push
-```
-
-### RTK Commands by Workflow
-
-#### Build & Compile (80-90% savings)
-```bash
-rtk tsc                 # TypeScript errors grouped by file/code (83%)
-rtk lint                # ESLint/Biome violations grouped (84%)
-rtk next build          # Next.js build with route metrics (87%)
-rtk cargo build         # Cargo build output
-rtk cargo clippy        # Clippy warnings grouped by file (80%)
-```
-
-#### Test (90-99% savings)
-```bash
-rtk vitest run          # Vitest failures only (99.5%)
-rtk playwright test     # Playwright failures only (94%)
-rtk cargo test          # Cargo test failures only (90%)
-rtk test <cmd>          # Generic test wrapper - failures only
-```
-
-#### Git (59-80% savings)
-```bash
-rtk git status          # Compact status
-rtk git log             # Compact log (works with all git flags)
-rtk git diff            # Compact diff (80%)
-rtk git show            # Compact show (80%)
-```
-
----
-
 ## MCP Tools: code-review-graph
 
 **IMPORTANT: This project has a knowledge graph. ALWAYS use the

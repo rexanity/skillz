@@ -1,6 +1,6 @@
 {
   "name": "repo-setup",
-  "description": "Sets up a new repo with best practices: RTK token optimization, code-review-graph MCP, AGENTS.md + CLAUDE.md (TDD + DoD), per-repo auto-mode trust, and phone push notifications.",
+  "description": "Sets up a new repo with best practices: code-review-graph MCP, AGENTS.md + CLAUDE.md (TDD + DoD), per-repo auto-mode trust, and phone push notifications.",
   "author": {
     "name": "rexchung",
     "email": "rex.chung@gmail.com"

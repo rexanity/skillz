@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "repo-setup",
-      "description": "Sets up a new repo with best practices: RTK token optimization, code-review-graph MCP, AGENTS.md + CLAUDE.md (TDD + DoD), per-repo auto-mode trust, and phone push notifications.",
+      "description": "Sets up a new repo with best practices: code-review-graph MCP, AGENTS.md + CLAUDE.md (TDD + DoD), per-repo auto-mode trust, and phone push notifications.",
       "category": "development",
       "source": "./plugins/repo-setup",
       "homepage": "https://github.com/rexanity/skillz/tree/main/plugins/repo-setup"

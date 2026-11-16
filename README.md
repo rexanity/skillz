@@ -37,7 +37,7 @@ cp -r /tmp/skillz/claude-best-practices ~/.claude/skills/
 ---
 
 ### `repo-setup` — Skill (agent-agnostic)
-**Per-project. Works in any agent** (Cursor, Codex, Claude Code, etc.). Guides setup of a repo with Rex's standard dev practices: RTK token optimization, code-review-graph MCP, AGENTS.md + CLAUDE.md (TDD + DoD), per-repo auto-mode trust, phone push notifications.
+**Per-project. Works in any agent** (Cursor, Codex, Claude Code, etc.). Guides setup of a repo with Rex's standard dev practices: code-review-graph MCP, AGENTS.md + CLAUDE.md (TDD + DoD), per-repo auto-mode trust, phone push notifications.
 
 **Use when:** starting a new project or onboarding an existing repo in any AI coding tool.
 
