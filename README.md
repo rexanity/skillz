@@ -124,9 +124,9 @@ npx skills add https://github.com/rexanity/skillz/tree/main/prompt-writer -g
 ---
 
 ### `writing-skills` — Skill
-**Reusable across projects.** Teaches how to author, test, and iterate on Claude Code skills using TDD (write test → watch fail → write skill → watch pass → refactor).
+**Reusable across projects.** Concise guide to authoring and structuring agent skills (`SKILL.md` vs `AGENTS.md`, trigger-focused frontmatter, progressive disclosure, and deterministic verification without cargo-cult LLM boilerplate).
 
-**Use when:** creating a new skill or improving an existing one.
+**Use when:** creating a new skill, tightening an existing `SKILL.md`, or deciding where instructions belong.
 
 **Install:**
 ```bash
