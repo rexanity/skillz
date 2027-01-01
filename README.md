@@ -37,13 +37,18 @@ cp -r /tmp/skillz/claude-best-practices ~/.claude/skills/
 ---
 
 ### `expert-setup` — Skill (agent-agnostic)
-**Per-project. Works in any agent.** Reads your repo and sets it up so agents can build the app to a high standard: a council of experts chosen for your domain, project objectives, target users, user flow, brand, QA criteria and an `AGENTS.md` that ties them together. If you already have a setup, it reviews and improves that one. Then it reviews the code and writes a complete, prioritized `docs/TODO.md`.
+**Per-project. Works in any agent.** Finds the right experts for your project, then puts them to work at every step.
+
+- **Finds the experts** from your product type (app, SaaS, game...), your field and how the product works. Engineering, product, design and QA are common; the rest are searched for, for your project.
+- **They write the setup:** objectives, target users, full user flow, brand, QA criteria and `AGENTS.md`. If you already have these, they review and improve them.
+- **They review the code** and write a complete, prioritized `docs/TODO.md`.
+- **They build it with you:** a panel of experts with different angles plans, designs, builds and reviews each item until all of them pass it.
 
 **Use when:** starting an app, taking over a repo, or when agents keep producing generic or half-finished work.
 
 **Install:**
 ```bash
-npx skills add https://github.com/rexanity/skillz/tree/main/expert-setup -g
+npx skills add rexanity/skillz@expert-setup -g
 ```
 
 **Run:** `/expert-setup` for everything, or `/expert-setup setup`, `review` or `build` for one part. In agents without slash commands, ask for it by name.
