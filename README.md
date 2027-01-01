@@ -36,6 +36,20 @@ cp -r /tmp/skillz/claude-best-practices ~/.claude/skills/
 
 ---
 
+### `expert-setup` — Skill (agent-agnostic)
+**Per-project. Works in any agent.** Reads your repo and sets it up so agents can build the app to a high standard: a council of experts chosen for your domain, project objectives, target users, user flow, brand, QA criteria and an `AGENTS.md` that ties them together. If you already have a setup, it reviews and improves that one. Then it reviews the code and writes a complete, prioritized `docs/TODO.md`.
+
+**Use when:** starting an app, taking over a repo, or when agents keep producing generic or half-finished work.
+
+**Install:**
+```bash
+npx skills add https://github.com/rexanity/skillz/tree/main/expert-setup -g
+```
+
+**Run:** `/expert-setup` for everything, or `/expert-setup setup`, `review` or `build` for one part. In agents without slash commands, ask for it by name.
+
+---
+
 ### `repo-setup` — Skill (agent-agnostic)
 **Per-project. Works in any agent** (Cursor, Codex, Claude Code, etc.). Guides setup of a repo with Rex's standard dev practices: code-review-graph MCP, AGENTS.md + CLAUDE.md (TDD + DoD), per-repo auto-mode trust, phone push notifications.
 
@@ -140,6 +154,7 @@ npx skills add https://github.com/rexanity/skillz/tree/main/writing-skills -g
 ```bash
 # Skills (agent-agnostic, always works)
 npx skills add https://github.com/rexanity/skillz/tree/main/claude-best-practices -g
+npx skills add https://github.com/rexanity/skillz/tree/main/expert-setup -g
 npx skills add https://github.com/rexanity/skillz/tree/main/repo-setup -g
 npx skills add https://github.com/rexanity/skillz/tree/main/prompt-writer -g
 npx skills add https://github.com/rexanity/skillz/tree/main/writing-skills -g
@@ -153,6 +168,7 @@ npx skills add https://github.com/rexanity/skillz/tree/main/writing-skills -g
 ```bash
 mkdir -p ~/.claude/skills
 ln -s ~/.agents/skills/claude-best-practices ~/.claude/skills/claude-best-practices
+ln -s ~/.agents/skills/expert-setup ~/.claude/skills/expert-setup
 ln -s ~/.agents/skills/repo-setup ~/.claude/skills/repo-setup
 ln -s ~/.agents/skills/prompt-writer ~/.claude/skills/prompt-writer
 ln -s ~/.agents/skills/writing-skills ~/.claude/skills/writing-skills
